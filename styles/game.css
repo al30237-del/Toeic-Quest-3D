@@ -1,0 +1,85 @@
+/* 3.0 RPG HUD: ornate glass panels, dialogue, minimap, joystick and battle polish. */
+:root{--gold:#f0cb84;--gold-2:#fff0be;--ink:#071627;--glass:linear-gradient(155deg,rgba(18,40,64,.9),rgba(8,21,38,.88))}
+.rpg-frame,.location,.tracker,.dlg,.controls button,.guide span,.found,.interact{border:1px solid rgba(244,208,136,.6);box-shadow:0 0 0 1px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,244,210,.24),0 10px 26px rgba(4,10,24,.42)}
+.explore{box-shadow:0 0 0 1px rgba(232,194,122,.35),0 18px 50px rgba(0,0,0,.45)}
+.explore::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 80px rgba(4,10,24,.45);z-index:0}
+.location{background:var(--glass);border-radius:14px;min-width:200px}
+.location h2{font-size:22px;letter-spacing:.04em;text-shadow:0 2px 0 #000}
+.location::before{content:"";position:absolute;left:12px;right:12px;top:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--gold-2),transparent)}
+.controls button{background:var(--glass);color:#ffe9b8;font-weight:800;min-width:44px;min-height:40px}
+#viewport .minimap{position:absolute;inset:auto;right:16px;top:70px;width:150px;height:150px;z-index:1;cursor:default;touch-action:auto;border-radius:50%;box-shadow:0 6px 20px rgba(0,0,0,.45);pointer-events:none}
+.tracker{position:absolute;right:16px;top:232px;width:232px;z-index:1;background:var(--glass);border-radius:12px;padding:10px 12px;font-size:12.5px;pointer-events:none}
+.tracker:empty{display:none}
+.tr-head{color:var(--gold-2);font-weight:900;letter-spacing:.14em;font-size:11px;margin-bottom:4px}
+.tr-q{padding:5px 0;border-top:1px solid rgba(232,194,122,.18);line-height:1.45}.tr-q>b{color:#ffe0a0;display:block;font-size:13px}.tr-q span{color:#cfe3ee}
+.interact{position:absolute;left:50%;bottom:82px;transform:translateX(-50%);z-index:2;background:linear-gradient(180deg,#ffe7ad,#f0b45f);color:#3a2006;border-radius:30px;padding:10px 20px 10px 10px;font-weight:900;font-size:15px;display:flex;align-items:center;gap:10px;animation:pulse 1.6s ease-in-out infinite}
+.interact kbd{background:#3a2006;color:#ffe7ad;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font:900 14px sans-serif}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(255,214,140,.18),0 8px 24px rgba(0,0,0,.35)}}
+.gate{z-index:2;font-weight:900;box-shadow:0 0 18px rgba(113,248,235,.45)}
+.found{z-index:3;background:var(--glass)!important;text-align:center;line-height:1.6;white-space:normal}
+.found b{display:block;font-size:17px;color:#ffe6a8}.found small{display:block;color:#d4e6ef;font-size:13px}
+.stick{display:none;position:absolute;left:18px;bottom:22px;width:112px;height:112px;border-radius:50%;z-index:2;background:radial-gradient(circle,rgba(255,255,255,.08),rgba(8,22,38,.55));border:2px solid rgba(232,194,122,.5);touch-action:none}
+.stick i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3cf,#e8b45f);box-shadow:0 3px 10px rgba(0,0,0,.4);pointer-events:none}
+@media (pointer:coarse){.stick{display:block}.guide span{display:none}}
+/* dialogue */
+.dlg-host{position:absolute;left:0;right:0;bottom:14px;z-index:4;display:flex;justify-content:center;padding:0 14px;pointer-events:none}
+.dlg{pointer-events:auto;position:relative;display:flex;gap:14px;width:min(780px,100%);background:var(--glass);border-radius:18px;padding:16px 18px;animation:dlgIn .25s ease-out}
+.dlg::before,.dlg::after{content:"◆";position:absolute;color:var(--gold);font-size:12px;top:-8px}.dlg::before{left:20px}.dlg::after{right:20px}
+@keyframes dlgIn{from{transform:translateY(16px);opacity:0}}
+.dlg-face{flex:0 0 96px;height:96px;border-radius:14px;overflow:hidden;border:2px solid var(--gold);background:#1b3446;display:grid;place-items:center;font-size:40px}
+.dlg-face img{width:100%;height:100%;object-fit:cover}
+.dlg-main{flex:1;min-width:0}
+.dlg-name{font-weight:900;color:#ffe2a0;font-size:17px;letter-spacing:.06em}.dlg-name small{margin-left:8px;color:#a9c4d2;font-weight:600;font-size:12px}
+.dlg-text{min-height:50px;font-size:16px;line-height:1.65;cursor:pointer;margin:4px 0 8px}.dlg-text p{margin:2px 0}
+.dlg-en{color:#9ff2e4;font-weight:800;font-size:17px}
+.dlg-say{background:none;border:1px solid rgba(159,242,228,.5);border-radius:8px;padding:1px 6px;margin-left:4px;font-size:13px;vertical-align:middle}
+.dlg-next{background:none;border:0;color:#ffe2a0;font-weight:900;float:right;padding:6px 4px;animation:nudge 1.2s infinite}
+@keyframes nudge{50%{transform:translateX(3px)}}
+.dlg-choices{display:flex;gap:10px;flex-wrap:wrap}.dlg-choices button{padding:10px 18px;border-radius:12px;font-weight:800}
+.dlg-x{position:absolute;right:8px;top:6px;background:none;border:0;color:#9bb5c4;font-size:16px;padding:6px}
+.dlg-quiz{text-align:left}.dlg-count{color:var(--gold-2);letter-spacing:.2em;font-size:13px}
+.dlg-big{font:900 26px/1.3 "Noto Sans TC",sans-serif;margin:4px 0;color:#fff}
+.dlg-play{padding:8px 14px;border-radius:10px;font-weight:800}
+.dlg-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dlg-opt{display:flex;align-items:center;gap:8px;text-align:left;padding:10px 12px;border-radius:12px;background:linear-gradient(140deg,#1d3a50,#132a3c);border:1px solid rgba(170,203,211,.3);color:#f5f4ea;font-weight:700;min-height:44px}
+.dlg-opt i{font-style:normal;background:rgba(232,194,122,.2);color:var(--gold-2);border-radius:6px;width:22px;height:22px;display:grid;place-items:center;font-size:12px;flex-shrink:0}
+.dlg-opt.right{border-color:#7fecd5;background:linear-gradient(140deg,#1f5a4c,#123a33)}
+.dlg-result{font-weight:900;margin:8px 0 0}.dlg-result.right{color:#7fecd5}.dlg-result.wrong{color:#ffb0a0}
+.explore:has(.dlg) .tracker,.explore:has(.dlg) .guide,.explore:has(.dlg) .stick,.explore:has(.dlg) .interact{display:none}
+/* battle polish */
+.duel .panel{border:1px solid rgba(232,194,122,.35);box-shadow:inset 0 1px 0 rgba(255,236,190,.12),0 10px 28px rgba(0,0,0,.35)}
+.duel .arena{border:1px solid rgba(232,194,122,.45);box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
+.bar-track{background:#0a1826;border:1px solid rgba(232,194,122,.35);box-shadow:inset 0 2px 4px rgba(0,0,0,.5)}
+.bar-fill{position:relative;overflow:hidden}.bar-fill::after{content:"";position:absolute;inset:0 0 50% 0;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,0))}
+.opt-btn{position:relative;border:1px solid rgba(170,203,211,.3);transition:transform .15s,border-color .15s,filter .2s}
+.opt-btn:hover:not(:disabled){border-color:var(--gold);transform:translateY(-1px)}
+.quizside .panel{background:linear-gradient(160deg,#1a3448,#0f2232)}
+/* character showcase */
+.showcase{position:relative;width:min(260px,70vw);height:280px;margin:0 auto;border-radius:22px;border:2.5px solid rgba(244,208,136,.75);overflow:hidden;isolation:isolate;background:radial-gradient(circle at 50% 35%,#355582,#182a45);box-shadow:inset 0 0 28px rgba(255,240,200,.14),0 14px 32px rgba(4,10,24,.48)}
+.showcase img{width:100%;height:100%;object-fit:cover;object-position:top}
+.showcase:has(canvas) img{display:none}
+.showcase canvas{cursor:grab}
+.showcase-tip{position:absolute;left:0;right:0;bottom:8px;font-size:11px;color:#e8f2f8;text-shadow:0 1px 3px #000;pointer-events:none}
+.showcase:not(:has(canvas)) .showcase-tip{display:none}
+/* responsive */
+@media(max-width:740px){
+ #viewport .minimap{width:92px;height:92px;top:8px;right:8px}
+ .controls{top:106px;right:8px;flex-direction:column}
+ .controls button{min-width:40px;min-height:36px;padding:5px 7px;font-size:12px}
+ .tracker{display:none}
+ .guide span{display:none}
+ .location{min-width:0;max-width:calc(100% - 116px)}
+ .location h2{font-size:16px}
+ .guide{top:auto;bottom:146px;left:auto;right:8px;width:auto;align-items:flex-end}
+ .guide button{font-size:13px;padding:9px 12px}
+ .interact{left:auto;right:12px;bottom:22px;transform:none;padding:8px 14px 8px 8px;font-size:13px;max-width:200px}
+ .gate{bottom:84px}
+ .dlg{gap:10px;padding:12px;max-height:74%;overflow:auto}
+ .dlg-face{flex:0 0 52px;height:52px;border-radius:10px}
+ .dlg-text{font-size:15px}
+ .dlg-opts{grid-template-columns:1fr}
+ .dlg-host{bottom:8px;padding:0 8px}
+}
+@media(max-width:740px) and (pointer:fine){.stick{display:none}}
+
+.interact[hidden],.dlg-host:empty{display:none!important}

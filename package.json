@@ -1,0 +1,15 @@
+{
+  "name": "toeic-quest-3d",
+  "version": "3.2.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node tests/play.cjs index.html chrome",
+    "test:edge": "node tests/play.cjs index.html msedge",
+    "test:bundle": "node tests/play.cjs TOEIC-QUEST-3D.html chrome && node tests/features.cjs TOEIC-QUEST-3D.html chrome",
+    "test:features": "node tests/features.cjs index.html chrome"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}
